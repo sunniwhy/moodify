@@ -9,6 +9,7 @@ type Props = {
 function MenuAnimo({ usuario, onSalir }: Props) {
   const [animo, setAnimo] = useState<string>("feliz");
   const [plataforma, setPlataforma] = useState<string | null>(null);
+  const [semilla, setSemilla] = useState<number>(0); // sube cada vez que pides otras 5
 
   const datosPlataforma = plataformas.find(
     (p: (typeof plataformas)[number]) => p.id === plataforma,
