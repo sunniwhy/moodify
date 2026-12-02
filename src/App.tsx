@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { colores, diseno, fuente, imagen } from "./tema";
+import { colores, diseno, fuente} from "./tema";
 import Login from "./Login";
 import MenuAnimo from "./MenuAnimo";
 import "./App.css";
@@ -16,16 +16,7 @@ function App() {
 
   return (
     <main className="pagina">
-      {imagen.mostrar && (
-        <img
-          className="imagen-superior"
-          src={imagen.ruta}
-          alt="Logo"
-          style={{ width: imagen.ancho, marginBottom: imagen.espacio }}
-        />
-      )}
-
-      <section className="caja">
+   <section className="caja">
         {usuario === null ? (
           <Login onEntrar={setUsuario} />
         ) : (

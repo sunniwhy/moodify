@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
-import { textos } from "./tema";
+import {textos} from "./tema";
 
 const CLAVE = "moodify_usuario";
 
