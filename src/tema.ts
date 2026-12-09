@@ -51,6 +51,7 @@ export const textos = {
   tituloAnimo: "¿Cómo te sientes hoy?",
   tituloPlataformas: "Elige una plataforma",
   busquedasTitulo: "Búsquedas para",
+  versEnWeb: "Web",
   botonOtras: "Mostrar otras 5",
   botonCambiarPlataforma: "Cambiar de plataforma",
   botonSalir: "Cerrar sesión",
@@ -152,4 +153,10 @@ export const enlaces: Record<string, string> = {
   spotify: "https://open.spotify.com/search/",
   youtube: "https://www.youtube.com/results?search_query=",
   apple: "https://music.apple.com/search?term=",
+};
+
+// ---------- ENLACES PARA ABRIR LA APP ----------
+// Si una plataforma está aquí, su enlace principal abre la aplicación.
+export const enlacesApp: Record<string, string> = {
+  spotify: "spotify:search:",
 };

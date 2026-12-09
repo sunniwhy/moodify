@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { animos, plataformas, busquedas, textos, enlaces } from "./tema";
+import { animos, plataformas, busquedas, textos, enlaces, enlacesApp } from "./tema";
 import type { Busqueda } from "./tema";
 
 type Props = {
@@ -116,18 +116,34 @@ function MenuAnimo({ usuario, onSalir }: Props) {
             <strong>{datosPlataforma.nombre}</strong>
           </p>
 
-          <ul className="lista-busquedas">
-            {sugeridas.map((b) => (
-              <li key={b.texto}>
-                <a
-                  href={enlaces[datosPlataforma.id] + encodeURIComponent(b.texto)}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {b.texto}
-                </a>
-              </li>
-            ))}
+<ul className="lista-busquedas">
+            {sugeridas.map((b) => {
+              const q = encodeURIComponent(b.texto);
+              const urlApp = enlacesApp[datosPlataforma.id];
+              const urlWeb = enlaces[datosPlataforma.id] + q;
+
+              return (
+                <li key={b.texto} className="fila-busqueda">
+                  <a
+                    href={urlApp ? urlApp + q : urlWeb}
+                    target={urlApp ? undefined : "_blank"}
+                    rel="noreferrer"
+                  >
+                    {b.texto}
+                  </a>
+                  {urlApp && (
+                    <a
+                      className="enlace-web"
+                      href={urlWeb}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {textos.versEnWeb}
+                    </a>
+                  )}
+                </li>
+              );
+            })}
           </ul>
 
           <button
