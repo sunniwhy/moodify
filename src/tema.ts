@@ -1,7 +1,7 @@
 import type { IconType } from "react-icons";
 import { FaSpotify, FaApple } from "react-icons/fa";
 import { SiYoutubemusic } from "react-icons/si";
-import { LuSmile, LuCloudRain, LuZap, LuLeaf } from "react-icons/lu";
+import { LuSmile, LuCloudRain, LuZap, LuLeaf, LuHeart, LuHistory } from "react-icons/lu";
 // ============================================================
 //  ARCHIVO DE CONFIGURACIÓN
 //  Aquí cambias colores, textos, iconos y posiciones.
@@ -47,7 +47,7 @@ export const textos = {
   errorCampos: "Por favor llena todos los campos.",
   etiquetaUsuarioPanel: "Usuario:",
   tituloMenu: "Panel de plataformas",
-  subtituloMenu: "Elige tu estado de ánimo y una plataforma para ver búsquedas.",
+  subtituloMenu: "Elige tu estado de ánimo y una plataforma para hacer búsquedas.",
   tituloAnimo: "¿Cómo te sientes hoy?",
   tituloPlataformas: "Elige una plataforma",
   busquedasTitulo: "Búsquedas para",
@@ -70,10 +70,12 @@ export const plataformas: {
 export type Animo = { id: string; nombre: string; icono: IconType; color: string };
 
 export const animos: Animo[] = [
-  { id: "feliz", nombre: "Feliz / Motivado", icono: LuSmile, color: "#c5e60c" },
-  { id: "triste", nombre: "Triste / Melancólico", icono: LuCloudRain, color: "#0099ff" },
-  { id: "energetico", nombre: "Energético / Activo", icono: LuZap, color: "#f1721d" },
-  { id: "relajado", nombre: "Relajado / Tranquilo", icono: LuLeaf, color: "#30ee43" },
+  { id: "feliz", nombre: "Feliz / Motivado", icono: LuSmile, color: "#f06fd0" },
+  { id: "triste", nombre: "Triste / Melancólico", icono: LuCloudRain, color: "#68afdf" },
+  { id: "energetico", nombre: "Energético / Activo", icono: LuZap, color: "#da5c5c" },
+  { id: "relajado", nombre: "Relajado / Tranquilo", icono: LuLeaf, color: "#7de488" },
+  { id: "enamorado", nombre: "Enamorado / Romántico", icono: LuHeart, color: "#ffc4dc" },
+  { id: "nostalgico", nombre: "Nostálgico / Recuerdos", icono: LuHistory, color: "#f3d9b0" },
 ];
 
 // ---------- 10. BÚSQUEDAS SUGERIDAS ----------
@@ -89,8 +91,8 @@ export const busquedas: Busqueda[] = [
   { texto: "música para empezar el día", animo: "feliz", plataforma: "todas" },
   { texto: "pop bailable", animo: "feliz", plataforma: "todas" },
   { texto: "éxitos para el buen humor", animo: "feliz", plataforma: "todas" },
-  { texto: "vlogs de viajes y retos divertidos", animo: "feliz", plataforma: "youtube" },
-  { texto: "hyperpop underground remixes bailables", animo: "feliz", plataforma: "soundcloud" },
+  { texto: "hip-hop alegre y motivante", animo: "feliz", plataforma: "todas" },
+  { texto: "hyperpop underground remixes bailables", animo: "feliz", plataforma: "todas" },
 
   // ---- Triste ----
   { texto: "shoegaze melancólico", animo: "triste", plataforma: "todas" },
@@ -99,8 +101,8 @@ export const busquedas: Busqueda[] = [
   { texto: "baladas para días nublados", animo: "triste", plataforma: "todas" },
   { texto: "alternativo melancólico", animo: "triste", plataforma: "todas" },
   { texto: "lluvia y piano triste", animo: "triste", plataforma: "todas" },
-  { texto: "documentales nocturnos lo-fi triste", animo: "triste", plataforma: "youtube" },
-  { texto: "slowed reverb alternative sessions", animo: "triste", plataforma: "soundcloud" },
+  { texto: "lo-fi nocturno triste", animo: "triste", plataforma: "todas" },
+  { texto: "slowed reverb alternative sessions", animo: "triste", plataforma: "todas" },
 
   // ---- Energético ----
   { texto: "phonk pesado", animo: "energetico", plataforma: "todas" },
@@ -109,8 +111,8 @@ export const busquedas: Busqueda[] = [
   { texto: "música para correr", animo: "energetico", plataforma: "todas" },
   { texto: "cyberpunk beats", animo: "energetico", plataforma: "todas" },
   { texto: "hyperpop acelerado", animo: "energetico", plataforma: "todas" },
-  { texto: "clips de gaming y montages pvp", animo: "energetico", plataforma: "youtube" },
-  { texto: "bass boosted phonk", animo: "energetico", plataforma: "soundcloud" },
+  { texto: "música para parties", animo: "energetico", plataforma: "todas" },
+  { texto: "bass boosted phonk", animo: "energetico", plataforma: "todas" },
 
   // ---- Relajado ----
   { texto: "lo-fi beats para relajarte", animo: "relajado", plataforma: "todas" },
@@ -119,8 +121,29 @@ export const busquedas: Busqueda[] = [
   { texto: "música para estudiar", animo: "relajado", plataforma: "todas" },
   { texto: "chill wave", animo: "relajado", plataforma: "todas" },
   { texto: "piano tranquilo", animo: "relajado", plataforma: "todas" },
-  { texto: "directos tranquilos música ambiental", animo: "relajado", plataforma: "youtube" },
-  { texto: "ambient chill sets", animo: "relajado", plataforma: "soundcloud" },
+  { texto: "música ambiental", animo: "relajado", plataforma: "todas" },
+  { texto: "ambient chill sets", animo: "relajado", plataforma: "todas" },
+
+  { texto: "baladas románticas", animo: "enamorado", plataforma: "todas" },
+  { texto: "indie suave para enamorados", animo: "enamorado", plataforma: "todas" },
+  { texto: "canciones de amor", animo: "enamorado", plataforma: "todas" },
+  { texto: "pop romántico", animo: "enamorado", plataforma: "todas" },
+  { texto: "música para una cita", animo: "enamorado", plataforma: "todas" },
+  { texto: "R&B suave y sensual", animo: "enamorado", plataforma: "todas" },
+  { texto: "boleros y clásicos románticos", animo: "enamorado", plataforma: "todas" },
+  { texto: "lo-fi para dedicar", animo: "enamorado", plataforma: "youtube" },
+  { texto: "love songs acoustic covers", animo: "enamorado", plataforma: "soundcloud" },
+
+  // ---- Nostálgico ----
+  { texto: "éxitos de los 2000", animo: "nostalgico", plataforma: "todas" },
+  { texto: "música de los 90", animo: "nostalgico", plataforma: "todas" },
+  { texto: "canciones de la infancia", animo: "nostalgico", plataforma: "todas" },
+  { texto: "pop de los 80", animo: "nostalgico", plataforma: "todas" },
+  { texto: "rock clásico para recordar", animo: "nostalgico", plataforma: "todas" },
+  { texto: "baladas de otra época", animo: "nostalgico", plataforma: "todas" },
+  { texto: "playlist de la secundaria", animo: "nostalgico", plataforma: "todas" },
+  { texto: "videos musicales de los 2000", animo: "nostalgico", plataforma: "youtube" },
+  { texto: "retro synthwave 80s", animo: "nostalgico", plataforma: "soundcloud" },
 ];
 // ---------- 9. ENLACES DE BÚSQUEDA ----------
 // Se les agrega al final el texto de la recomendación.

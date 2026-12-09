@@ -19,7 +19,7 @@ function mezclar<T>(lista: T[]): T[] {
 function MenuAnimo({ usuario, onSalir }: Props) {
   const [animo, setAnimo] = useState<string>("feliz");
   const [plataforma, setPlataforma] = useState<string | null>(null);
-  const [, setSemilla] = useState<number>(0); // sube cada vez que pides otras 5
+  const [,setSemilla] = useState<number>(5); // sube cada vez que pides otras 5
   const datosPlataforma = plataformas.find((p) => p.id === plataforma);
   const datosAnimo = animos.find((a) => a.id === animo);
 
@@ -103,12 +103,13 @@ function MenuAnimo({ usuario, onSalir }: Props) {
             ))}
           </ul>
 
-          <button className="boton-principal" onClick={() => setSemilla((s: number) => s + 1)}>
+           <button className="boton-principal" onClick={() => setSemilla((s: number) => s + 5)}>
             {textos.botonOtras}
           </button>
           <br />
+
           <button className="boton-texto" onClick={() => setPlataforma(null)}>
-            {textos.botonCambiarPlataforma}
+          {textos.botonCambiarPlataforma}
           </button>
         </div>
       )}
