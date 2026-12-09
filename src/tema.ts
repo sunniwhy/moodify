@@ -75,7 +75,7 @@ export const animos: Animo[] = [
   { id: "energetico", nombre: "Energético / Activo", icono: LuZap, color: "#da5c5c" },
   { id: "relajado", nombre: "Relajado / Tranquilo", icono: LuLeaf, color: "#7de488" },
   { id: "enamorado", nombre: "Enamorado / Romántico", icono: LuHeart, color: "#ffc4dc" },
-  { id: "nostalgico", nombre: "Nostálgico / Recuerdos", icono: LuHistory, color: "#f3d9b0" },
+  { id: "nostalgico", nombre: "Nostálgico / Recuerdos", icono: LuHistory, color: "#f3b757" },
 ];
 
 // ---------- 10. BÚSQUEDAS SUGERIDAS ----------
@@ -123,7 +123,8 @@ export const busquedas: Busqueda[] = [
   { texto: "piano tranquilo", animo: "relajado", plataforma: "todas" },
   { texto: "música ambiental", animo: "relajado", plataforma: "todas" },
   { texto: "ambient chill sets", animo: "relajado", plataforma: "todas" },
-
+  
+    // ---- Enamorado ----
   { texto: "baladas románticas", animo: "enamorado", plataforma: "todas" },
   { texto: "indie suave para enamorados", animo: "enamorado", plataforma: "todas" },
   { texto: "canciones de amor", animo: "enamorado", plataforma: "todas" },
@@ -131,19 +132,19 @@ export const busquedas: Busqueda[] = [
   { texto: "música para una cita", animo: "enamorado", plataforma: "todas" },
   { texto: "R&B suave y sensual", animo: "enamorado", plataforma: "todas" },
   { texto: "boleros y clásicos románticos", animo: "enamorado", plataforma: "todas" },
-  { texto: "lo-fi para dedicar", animo: "enamorado", plataforma: "youtube" },
-  { texto: "love songs acoustic covers", animo: "enamorado", plataforma: "soundcloud" },
+  { texto: "lo-fi para dedicar", animo: "enamorado", plataforma: "todas" },
+  { texto: "love songs acoustic covers", animo: "enamorado", plataforma: "todas" },
 
   // ---- Nostálgico ----
-  { texto: "éxitos de los 2000", animo: "nostalgico", plataforma: "todas" },
-  { texto: "música de los 90", animo: "nostalgico", plataforma: "todas" },
+  { texto: "éxitos de los 00s", animo: "nostalgico", plataforma: "todas" },
+  { texto: "música de los 90s", animo: "nostalgico", plataforma: "todas" },
   { texto: "canciones de la infancia", animo: "nostalgico", plataforma: "todas" },
-  { texto: "pop de los 80", animo: "nostalgico", plataforma: "todas" },
+  { texto: "pop de los 80s", animo: "nostalgico", plataforma: "todas" },
   { texto: "rock clásico para recordar", animo: "nostalgico", plataforma: "todas" },
   { texto: "baladas de otra época", animo: "nostalgico", plataforma: "todas" },
-  { texto: "playlist de la secundaria", animo: "nostalgico", plataforma: "todas" },
-  { texto: "videos musicales de los 2000", animo: "nostalgico", plataforma: "youtube" },
-  { texto: "retro synthwave 80s", animo: "nostalgico", plataforma: "soundcloud" },
+  { texto: "hits de los 10s", animo: "nostalgico", plataforma: "todas" },
+  { texto: "nostalgia de los 70s", animo: "nostalgico", plataforma: "todas" },
+  { texto: "retro synthwave 80s", animo: "nostalgico", plataforma: "todas" },
 ];
 // ---------- 9. ENLACES DE BÚSQUEDA ----------
 // Se les agrega al final el texto de la recomendación.
