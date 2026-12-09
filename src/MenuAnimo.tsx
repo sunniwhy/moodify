@@ -1,32 +1,42 @@
-import { useState } from "react";
-import { animos, plataformas, recomendaciones, textos, enlaces } from "./tema.ts";
+import { useMemo, useState } from "react";
+import { animos, plataformas, busquedas, textos, enlaces } from "./tema";
 
 type Props = {
   usuario: string;
   onSalir: () => void;
 };
 
+// Desordena una lista (para que cada vez salgan búsquedas distintas)
+function mezclar<T>(lista: T[]): T[] {
+  const copia = [...lista];
+  for (let i = copia.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copia[i], copia[j]] = [copia[j], copia[i]];
+  }
+  return copia;
+}
+
 function MenuAnimo({ usuario, onSalir }: Props) {
   const [animo, setAnimo] = useState<string>("feliz");
   const [plataforma, setPlataforma] = useState<string | null>(null);
-  const [semilla, setSemilla] = useState<number>(0); // sube cada vez que pides otras 5
+  const [, setSemilla] = useState<number>(0); // sube cada vez que pides otras 5
+  const datosPlataforma = plataformas.find((p) => p.id === plataforma);
+  const datosAnimo = animos.find((a) => a.id === animo);
 
-  const datosPlataforma = plataformas.find(
-    (p: (typeof plataformas)[number]) => p.id === plataforma,
-  );
 
-  const recomendacion = plataforma
-    ? recomendaciones[plataforma]?.[animo] ?? textos.recomendacionGeneral
-    : "";
 
-  // Quita el prefijo ("Playlist: ", "Set: ") para que la búsqueda sea más limpia
-  const textoBusqueda = recomendacion.includes(": ")
-    ? recomendacion.split(": ").slice(1).join(": ")
-    : recomendacion;
+  // Filtra igual que en tu código de productos y toma 5 al azar
+  const sugeridas = useMemo(() => {
+    if (!plataforma) return [];
 
-  const urlDestino = plataforma
-    ? enlaces[plataforma] + encodeURIComponent(textoBusqueda)
-    : "";
+    const resultados = busquedas.filter((b) => {
+      const coincideAnimo = b.animo === animo;
+      const coincidePlataforma = b.plataforma === "todas" || b.plataforma === plataforma;
+      return coincideAnimo && coincidePlataforma;
+    });
+
+    return mezclar(resultados).slice(0, 5);
+  }, [animo, plataforma]);
 
   return (
     <div>
@@ -35,6 +45,8 @@ function MenuAnimo({ usuario, onSalir }: Props) {
       </p>
       <h1 className="titulo">{textos.tituloMenu}</h1>
       <p className="subtitulo">{textos.subtituloMenu}</p>
+
+      <p className="seccion-titulo">{textos.tituloAnimo}</p>
       <div className="rejilla-animos">
         {animos.map((a) => {
           const Icono = a.icono;
@@ -54,7 +66,7 @@ function MenuAnimo({ usuario, onSalir }: Props) {
 
       <p className="seccion-titulo">{textos.tituloPlataformas}</p>
       <div className="lista-servicios">
-        {plataformas.map((p: (typeof plataformas)[number]) => {
+        {plataformas.map((p) => {
           const Icono = p.icono;
           return (
             <button
@@ -73,19 +85,31 @@ function MenuAnimo({ usuario, onSalir }: Props) {
       {datosPlataforma && (
         <div className="resultado">
           <p>
-            {textos.resultadoTitulo} <strong>{datosPlataforma.nombre}</strong>
+            {textos.busquedasTitulo} <strong>{datosAnimo?.nombre}</strong> ·{" "}
+            <strong>{datosPlataforma.nombre}</strong>
           </p>
-          <p>
-            <strong>{recomendacion}</strong>
-          </p>
-          <a
-            className="boton-principal boton-enlace"
-            href={urlDestino}
-            target="_blank"
-            rel="noreferrer"
-          >
-            {textos.botonAbrir} {datosPlataforma.nombre}
-          </a>
+
+          <ul className="lista-busquedas">
+            {sugeridas.map((b) => (
+              <li key={b.texto}>
+                <a
+                  href={enlaces[datosPlataforma.id] + encodeURIComponent(b.texto)}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {b.texto}
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          <button className="boton-principal" onClick={() => setSemilla((s: number) => s + 1)}>
+            {textos.botonOtras}
+          </button>
+          <br />
+          <button className="boton-texto" onClick={() => setPlataforma(null)}>
+            {textos.botonCambiarPlataforma}
+          </button>
         </div>
       )}
 

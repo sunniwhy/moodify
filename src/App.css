@@ -274,3 +274,30 @@ recordar {
   text-align: left;
   cursor: pointer;
 }
+
+.lista-busquedas {
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.lista-busquedas li {
+  margin-bottom: 8px;
+}
+
+.lista-busquedas a {
+  display: block;
+  padding: 10px 12px;
+  font-size: 14px;
+  color: var(--texto);
+  text-decoration: none;
+  border: 2px solid var(--texto);
+  border-radius: 6px;
+  transition: all 0.1s ease;
+}
+
+.lista-busquedas a:hover {
+  background: var(--acento);
+  color: var(--acento-texto);
+}

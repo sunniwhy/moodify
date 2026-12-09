@@ -14,7 +14,7 @@ export const colores = {
   "texto": "#2b2b2b",        // textos, bordes y sombras
   "texto-suave": "#666666",  // textos secundarios
   "borde": "#2b2b2b",
-  "acento": "#4169e1",       // azul de detalles
+  "acento": "#2e59ce",       // azul de detalles
   "acento-texto": "#ffffff",
 };
 
@@ -36,28 +36,24 @@ export const fuente = "'Chakra Petch', sans-serif";
 // ---------- 4. TEXTOS ----------
 export const textos = {
   nombreApp: "Moodify",
-  tituloLogin: "Si lo sientes, suena.",
-  tituloMenu: "¿Cómo te sientes?",
-  subtituloMenu: "Elige un ánimo y creamos tu playlist.",
-  proximamente: "Próximamente",
-  botonVolver: "Cambiar de cuenta",
-  botonGenerar: "Crear mi playlist",
-  resultadoTitulo: "Elegiste:",
-  resultadoAviso: "Aquí aparecerá tu playlist (lo conectamos en el siguiente paso).",
-  botonAbrir: "Abrir en",
+  tituloLogin: "Inicio de sesión",
+  subtituloLogin: "Ingresa tus datos para acceder.",
+  etiquetaUsuario: "Usuario:",
+  placeholderUsuario: "Ej. mi_usuario",
+  etiquetaPassword: "Contraseña:",
+  placeholderPassword: "****",
+  recordarme: "Recordarme en este navegador",
+  botonEntrar: "Iniciar sesión",
+  errorCampos: "Por favor llena todos los campos.",
   etiquetaUsuarioPanel: "Usuario:",
-  tituloPlataformas: "Selecciona tu plataforma de música",
-  recomendacionGeneral: "Playlist General recomendada",
-  botonSalir: "Salir",
-  titulo2Login: "Inicio de sesión",
-subtitulo3Login: "Ingresa tus datos para acceder.",
-etiquetaUsuario: "Usuario:",
-placeholderUsuario: "Ej. mi_usuario",
-etiquetaPassword: "Contraseña:",
-placeholderPassword: "****",
-botonEntrar: "Iniciar sesión",
-errorCampos: "Por favor llena todos los campos.",
-recordarme: "Recordarme en este navegador",
+  tituloMenu: "Panel de plataformas",
+  subtituloMenu: "Elige tu estado de ánimo y una plataforma para ver búsquedas.",
+  tituloAnimo: "¿Cómo te sientes hoy?",
+  tituloPlataformas: "Elige una plataforma",
+  busquedasTitulo: "Búsquedas para",
+  botonOtras: "Mostrar otras 5",
+  botonCambiarPlataforma: "Cambiar de plataforma",
+  botonSalir: "Cerrar sesión",
 };
 
 // ---------- 5. SERVICIOS DE MÚSICA ----------
@@ -70,46 +66,62 @@ export const plataformas: {
   { id: "youtube", nombre: "YouTube Music", icono: SiYoutubemusic, color: "#ffffff", colorTexto: "#2b2b2b", disponible: true },
 ];
 
-// ---------- 6. IMAGEN SUPERIOR ----------
-export const imagen = {
-  ruta: "/logo.png",   // nombre de tu archivo dentro de la carpeta public
-  ancho: "400px",
-  espacio: "20px",
-  mostrar: true,
-};
-
 // ---------- 7. ESTADOS DE ÁNIMO ----------
 export type Animo = { id: string; nombre: string; icono: IconType; color: string };
 
 export const animos: Animo[] = [
-  { id: "feliz", nombre: "Feliz / Motivado", icono: LuSmile, color: "#ffde59" },
-  { id: "triste", nombre: "Triste / Melancólico", icono: LuCloudRain, color: "#bcd4ff" },
-  { id: "energetico", nombre: "Energético / Activo", icono: LuZap, color: "#ffb88a" },
-  { id: "relajado", nombre: "Relajado / Tranquilo", icono: LuLeaf, color: "#c5ecc9" },
+  { id: "feliz", nombre: "Feliz / Motivado", icono: LuSmile, color: "#c5e60c" },
+  { id: "triste", nombre: "Triste / Melancólico", icono: LuCloudRain, color: "#0099ff" },
+  { id: "energetico", nombre: "Energético / Activo", icono: LuZap, color: "#f1721d" },
+  { id: "relajado", nombre: "Relajado / Tranquilo", icono: LuLeaf, color: "#30ee43" },
 ];
 
-// ---------- 8. RECOMENDACIONES ----------
-// Para agregar una: plataforma → ánimo → texto.
-export const recomendaciones: Record<string, Record<string, string>> = {
-  spotify: {
-    feliz: "Playlist: Indie Pop Alegre & Hyperpop Energético",
-    triste: "Playlist: Shoegaze Melancólico & Deftones Vibes",
-    energetico: "Playlist: Phonk Pesado & Rock Alternativo Rápido",
-    relajado: "Playlist: Lo-Fi Beats & Guitarras Acústicas Suaves",
-  },
-  youtube: {
-    feliz: "Video Mix: Vlogs de Viajes y Retos Divertidos",
-    triste: "Video Mix: Documentales Nocturnos y Lo-Fi Triste",
-    energetico: "Video Mix: Clips de Gaming Pro y PvP Montages",
-    relajado: "Video Mix: Directos Tranquilos y Música Ambiental",
-  },
-  apple: {
-    feliz: "Estación: Éxitos Alternativos del Momento",
-    triste: "Estación: Canciones para Días Nublados y Lluvia",
-    energetico: "Estación: Workout Motivación Extrema",
-    relajado: "Estación: Acústico Íntimo y Letras Profundas",
-  },
-};
+// ---------- 10. BÚSQUEDAS SUGERIDAS ----------
+// animo: debe coincidir con el id de un ánimo.
+// plataforma: "todas" o el id de una plataforma (spotify, youtube, soundcloud, apple).
+export type Busqueda = { texto: string; animo: string; plataforma: string };
+
+export const busquedas: Busqueda[] = [
+  // ---- Feliz ----
+  { texto: "indie pop alegre", animo: "feliz", plataforma: "todas" },
+  { texto: "hyperpop energético", animo: "feliz", plataforma: "todas" },
+  { texto: "canciones para cantar a todo pulmón", animo: "feliz", plataforma: "todas" },
+  { texto: "música para empezar el día", animo: "feliz", plataforma: "todas" },
+  { texto: "pop bailable", animo: "feliz", plataforma: "todas" },
+  { texto: "éxitos para el buen humor", animo: "feliz", plataforma: "todas" },
+  { texto: "vlogs de viajes y retos divertidos", animo: "feliz", plataforma: "youtube" },
+  { texto: "hyperpop underground remixes bailables", animo: "feliz", plataforma: "soundcloud" },
+
+  // ---- Triste ----
+  { texto: "shoegaze melancólico", animo: "triste", plataforma: "todas" },
+  { texto: "canciones para llorar", animo: "triste", plataforma: "todas" },
+  { texto: "indie triste", animo: "triste", plataforma: "todas" },
+  { texto: "baladas para días nublados", animo: "triste", plataforma: "todas" },
+  { texto: "alternativo melancólico", animo: "triste", plataforma: "todas" },
+  { texto: "lluvia y piano triste", animo: "triste", plataforma: "todas" },
+  { texto: "documentales nocturnos lo-fi triste", animo: "triste", plataforma: "youtube" },
+  { texto: "slowed reverb alternative sessions", animo: "triste", plataforma: "soundcloud" },
+
+  // ---- Energético ----
+  { texto: "phonk pesado", animo: "energetico", plataforma: "todas" },
+  { texto: "rock alternativo rápido", animo: "energetico", plataforma: "todas" },
+  { texto: "música para entrenar", animo: "energetico", plataforma: "todas" },
+  { texto: "música para correr", animo: "energetico", plataforma: "todas" },
+  { texto: "cyberpunk beats", animo: "energetico", plataforma: "todas" },
+  { texto: "hyperpop acelerado", animo: "energetico", plataforma: "todas" },
+  { texto: "clips de gaming y montages pvp", animo: "energetico", plataforma: "youtube" },
+  { texto: "bass boosted phonk", animo: "energetico", plataforma: "soundcloud" },
+
+  // ---- Relajado ----
+  { texto: "lo-fi beats para relajarte", animo: "relajado", plataforma: "todas" },
+  { texto: "guitarras acústicas suaves", animo: "relajado", plataforma: "todas" },
+  { texto: "ambient synthwave", animo: "relajado", plataforma: "todas" },
+  { texto: "música para estudiar", animo: "relajado", plataforma: "todas" },
+  { texto: "chill wave", animo: "relajado", plataforma: "todas" },
+  { texto: "piano tranquilo", animo: "relajado", plataforma: "todas" },
+  { texto: "directos tranquilos música ambiental", animo: "relajado", plataforma: "youtube" },
+  { texto: "ambient chill sets", animo: "relajado", plataforma: "soundcloud" },
+];
 // ---------- 9. ENLACES DE BÚSQUEDA ----------
 // Se les agrega al final el texto de la recomendación.
 export const enlaces: Record<string, string> = {
