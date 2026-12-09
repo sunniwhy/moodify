@@ -94,6 +94,13 @@ export const busquedas: Busqueda[] = [
   { texto: "éxitos para el buen humor", animo: "feliz", plataforma: "todas" },
   { texto: "hip-hop alegre y motivante", animo: "feliz", plataforma: "todas" },
   { texto: "hyperpop underground remixes bailables", animo: "feliz", plataforma: "todas" },
+  { texto: "pop latino para animarte", animo: "feliz", plataforma: "todas" },
+  { texto: "música para un día soleado", animo: "feliz", plataforma: "todas" },
+  { texto: "canciones para bailar con amigos", animo: "feliz", plataforma: "todas" },
+  { texto: "reggaetón alegre", animo: "feliz", plataforma: "todas" },
+  { texto: "funk y disco para bailar", animo: "feliz", plataforma: "todas" },
+  { texto: "música para un viaje en carretera", animo: "feliz", plataforma: "todas" },
+  { texto: "canciones para sonreír", animo: "feliz", plataforma: "todas" },
 
   // ---- Triste ----
   { texto: "shoegaze melancólico", animo: "triste", plataforma: "todas" },
@@ -104,6 +111,13 @@ export const busquedas: Busqueda[] = [
   { texto: "lluvia y piano triste", animo: "triste", plataforma: "todas" },
   { texto: "lo-fi nocturno triste", animo: "triste", plataforma: "todas" },
   { texto: "slowed reverb alternative sessions", animo: "triste", plataforma: "todas" },
+  { texto: "baladas en español para el corazón roto", animo: "triste", plataforma: "todas" },
+  { texto: "piano y cuerdas melancólicas", animo: "triste", plataforma: "todas" },
+  { texto: "folk triste acústico", animo: "triste", plataforma: "todas" },
+  { texto: "canciones para extrañar a alguien", animo: "triste", plataforma: "todas" },
+  { texto: "emo y pop punk melancólico", animo: "triste", plataforma: "todas" },
+  { texto: "música para desahogarse", animo: "triste", plataforma: "todas" },
+  { texto: "ambient oscuro para noches largas", animo: "triste", plataforma: "todas" },
 
   // ---- Energético ----
   { texto: "phonk pesado", animo: "energetico", plataforma: "todas" },
@@ -114,6 +128,13 @@ export const busquedas: Busqueda[] = [
   { texto: "hyperpop acelerado", animo: "energetico", plataforma: "todas" },
   { texto: "música para parties", animo: "energetico", plataforma: "todas" },
   { texto: "bass boosted phonk", animo: "energetico", plataforma: "todas" },
+  { texto: "trap pesado", animo: "energetico", plataforma: "todas" },
+  { texto: "drum and bass", animo: "energetico", plataforma: "todas" },
+  { texto: "electrónica para el gimnasio", animo: "energetico", plataforma: "todas" },
+  { texto: "punk rock acelerado", animo: "energetico", plataforma: "todas" },
+  { texto: "reggaetón de fiesta", animo: "energetico", plataforma: "todas" },
+  { texto: "himnos para motivarte", animo: "energetico", plataforma: "todas" },
+  { texto: "EDM de festival", animo: "energetico", plataforma: "todas" },
 
   // ---- Relajado ----
   { texto: "lo-fi beats para relajarte", animo: "relajado", plataforma: "todas" },
@@ -124,6 +145,13 @@ export const busquedas: Busqueda[] = [
   { texto: "piano tranquilo", animo: "relajado", plataforma: "todas" },
   { texto: "música ambiental", animo: "relajado", plataforma: "todas" },
   { texto: "ambient chill sets", animo: "relajado", plataforma: "todas" },
+  { texto: "bossa nova suave", animo: "relajado", plataforma: "todas" },
+  { texto: "jazz para tardes tranquilas", animo: "relajado", plataforma: "todas" },
+  { texto: "sonidos de naturaleza y piano", animo: "relajado", plataforma: "todas" },
+  { texto: "música para meditar", animo: "relajado", plataforma: "todas" },
+  { texto: "chillhop para trabajar", animo: "relajado", plataforma: "todas" },
+  { texto: "acústico para un domingo", animo: "relajado", plataforma: "todas" },
+  { texto: "lo-fi jazz", animo: "relajado", plataforma: "todas" },
   
     // ---- Enamorado ----
   { texto: "baladas románticas", animo: "enamorado", plataforma: "todas" },
@@ -135,6 +163,13 @@ export const busquedas: Busqueda[] = [
   { texto: "boleros y clásicos románticos", animo: "enamorado", plataforma: "todas" },
   { texto: "lo-fi para dedicar", animo: "enamorado", plataforma: "todas" },
   { texto: "love songs acoustic covers", animo: "enamorado", plataforma: "todas" },
+  { texto: "canciones para dedicar", animo: "enamorado", plataforma: "todas" },
+  { texto: "soul romántico", animo: "enamorado", plataforma: "todas" },
+  { texto: "bachata romántica", animo: "enamorado", plataforma: "todas" },
+  { texto: "jazz para una cena de pareja", animo: "enamorado", plataforma: "todas" },
+  { texto: "baladas en español de amor", animo: "enamorado", plataforma: "todas" },
+  { texto: "música para bailar pegados", animo: "enamorado", plataforma: "todas" },
+  { texto: "dream pop enamorado", animo: "enamorado", plataforma: "todas" },
 
   // ---- Nostálgico ----
   { texto: "éxitos de los 00s", animo: "nostalgico", plataforma: "todas" },
@@ -146,6 +181,13 @@ export const busquedas: Busqueda[] = [
   { texto: "hits de los 10s", animo: "nostalgico", plataforma: "todas" },
   { texto: "nostalgia de los 70s", animo: "nostalgico", plataforma: "todas" },
   { texto: "retro synthwave 80s", animo: "nostalgico", plataforma: "todas" },
+  { texto: "éxitos de los 2000 en español", animo: "nostalgico", plataforma: "todas" },
+  { texto: "pop punk de los 2000", animo: "nostalgico", plataforma: "todas" },
+  { texto: "música de caricaturas y series viejas", animo: "nostalgico", plataforma: "todas" },
+  { texto: "soundtracks de videojuegos clásicos", animo: "nostalgico", plataforma: "todas" },
+  { texto: "boy bands de los 90", animo: "nostalgico", plataforma: "todas" },
+  { texto: "rock en español de los 90", animo: "nostalgico", plataforma: "todas" },
+  { texto: "playlist de la secundaria", animo: "nostalgico", plataforma: "todas" },
 ];
 // ---------- 9. ENLACES DE BÚSQUEDA ----------
 // Se les agrega al final el texto de la recomendación.
