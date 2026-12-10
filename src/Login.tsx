@@ -47,8 +47,8 @@ function Login({ onEntrar }: Props) {
 
   return (
     <div>
-      <p className="logo">{textos.nombreApp}</p>
-      <h1 className="titulo">{textos.tituloLogin}</h1>
+      <p className="nombre">{textos.nombreApp}</p>
+      <h1 className="titulo2">{textos.tituloLogin}</h1>
       <p className="subtitulo">{textos.subtituloMenu}</p>
 
       {error && <div className="error-msg">{error}</div>}

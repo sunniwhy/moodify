@@ -26,7 +26,6 @@ function MenuAnimo({ usuario, onSalir }: Props) {
   const datosAnimo = animos.find((a) => a.id === animo);
 
   // Filtra como en tu código de productos y elige 5.
-  // Prioriza las que NO se estaban mostrando para que el cambio se note.
   const generar = (
     animoId: string,
     plataformaId: string | null,
