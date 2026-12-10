@@ -47,7 +47,7 @@ export const textos = {
   errorCampos: "Por favor llena todos los campos.",
   etiquetaUsuarioPanel: "Bienvenido, ",
   tituloMenu: "Panel de plataformas",
-  subtituloMenu: "Elige tu estado de ánimo y una plataforma para hacer búsquedas.",
+  subtituloMenu: "Elige tu ánimo, encuentra tu sonido.",
   tituloAnimo: "¿Cómo te sientes hoy?",
   tituloPlataformas: "Elige una plataforma",
   busquedasTitulo: "Búsquedas para",
@@ -60,8 +60,7 @@ export const textos = {
 // ---------- 5. SERVICIOS DE MÚSICA ----------
 export const plataformas: {
   id: string; nombre: string; icono: IconType;
-  color: string; colorTexto: string; disponible: boolean;
-}[] = [
+  color: string; colorTexto: string; disponible: boolean; }[] = [
   { id: "spotify", nombre: "Spotify", icono: FaSpotify, color: "#ffffff", colorTexto: "#2b2b2b", disponible: true },
   { id: "apple", nombre: "Apple Music", icono: FaApple, color: "#ffffff", colorTexto: "#2b2b2b", disponible: true },
   { id: "youtube", nombre: "YouTube Music", icono: SiYoutubemusic, color: "#ffffff", colorTexto: "#2b2b2b", disponible: true },
@@ -197,7 +196,6 @@ export const enlaces: Record<string, string> = {
   apple: "https://music.apple.com/search?term=",
 };
 
-// ---------- ENLACES PARA ABRIR LA APP ----------
 // Si una plataforma está aquí, su enlace principal abre la aplicación.
 export const enlacesApp: Record<string, string> = {
   spotify: "spotify:search:",
