@@ -45,7 +45,7 @@ export const textos = {
   recordarme: "Recordarme en este navegador",
   botonEntrar: "Iniciar sesión",
   errorCampos: "Por favor llena todos los campos.",
-  etiquetaUsuarioPanel: "Usuario:",
+  etiquetaUsuarioPanel: "Bienvenido, ",
   tituloMenu: "Panel de plataformas",
   subtituloMenu: "Elige tu estado de ánimo y una plataforma para hacer búsquedas.",
   tituloAnimo: "¿Cómo te sientes hoy?",
