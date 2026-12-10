@@ -47,7 +47,7 @@ function Login({ onEntrar }: Props) {
 
   return (
     <div>
-      <p className="nombre">{textos.nombreApp}</p>
+      <p className="logo">{textos.nombreApp}</p>
       <h1 className="titulo2">{textos.tituloLogin}</h1>
       <p className="subtitulo">{textos.subtituloMenu}</p>
 
